@@ -1,17 +1,26 @@
-﻿services:
+services:
   - type: web
-    name: safe-video-downloader
-    env: node
+    name: downloader-world
+    runtime: docker
     plan: free
-    buildCommand: "npm install && pip install yt-dlp ffmpeg"
-    startCommand: "node src/server.js"
-    healthCheckPath: "/"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
     envVars:
-      - key: PORT
-        value: 3000
-      - key: YTDLP_PATH
-        value: "yt-dlp"
-      - key: PYTHON_PATH
-        value: "python3"
       - key: NODE_ENV
-        value: "production"
+        value: production
+      - key: SITE_NAME
+        value: Downloader World
+      - key: SITE_URL
+        value: https://www.downloader-world.com
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: GA_MEASUREMENT_ID
+        sync: false
+      - key: ADSENSE_CLIENT_ID
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: MAX_BYTES
+        value: 200M
