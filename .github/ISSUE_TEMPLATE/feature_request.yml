@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement for Downloader World
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: requests to bypass private accounts, logins, paywalls, or DRM
+        can't be accepted — Downloader World is lawful by design.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
