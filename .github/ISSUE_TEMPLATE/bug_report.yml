@@ -1,0 +1,43 @@
+name: Bug report
+description: Something on Downloader World isn't working as expected
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't share private links, passwords,
+        or personal data — describe the type of link instead.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool page?
+      options:
+        - Instagram
+        - Facebook
+        - TikTok
+        - Pinterest
+        - X (Twitter)
+        - Reddit
+        - YouTube creator backup
+        - Homepage / other
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What did you do, and what error or result did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Android, Safari on iPhone

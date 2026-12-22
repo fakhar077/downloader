@@ -1,3 +1,22 @@
+# Secrets — never commit real values (see .env.example for names)
 .env
+.env.*
+!.env.example
+
+# Dependencies
 node_modules/
+
+# Runtime / temp output
 temp/
+tmp/
+downloads/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
