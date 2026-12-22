@@ -110,6 +110,7 @@ function formatDuration(sec) {
           (f.width && f.height) ? Math.min(f.width, f.height) + 'p' : (f.height ? f.height + 'p' : 'Video'),
           f.fps && f.fps > 30 ? Math.round(f.fps) + 'fps' : null,
           (f.ext || '').toUpperCase(),
+          /^(avc|h264)/i.test(f.vcodec || '') ? 'H.264' : (/^(hev|h265|bytevc)/i.test(f.vcodec || '') ? 'H.265' : null),
           f.hasAudio ? 'with sound' : 'sound added',
           f.filesize ? '~' + Math.max(1, Math.round(f.filesize / 1048576)) + ' MB' : null
         ].filter(Boolean).join(' · ');

@@ -317,7 +317,7 @@ function curateFormats(formats) {
       format_id: String(f.format_id), ext: f.ext || '', height: f.height || null,
       width: f.width || null, fps: f.fps || null,
       filesize: f.filesize || f.filesize_approx || null,
-      hasVideo: true, hasAudio: !!(f.acodec && f.acodec !== 'none'),
+      hasVideo: true, hasAudio: !!(f.acodec && f.acodec !== 'none'), vcodec: f.vcodec || '',
       note: f.format_note || ''
     }));
 }
@@ -364,7 +364,7 @@ async function handleDownload(req, res) {
     '--restrict-filenames', '--no-mtime', '--merge-output-format', 'mp4', '-o', outTemplate];
   if (audioOnly) args.push('-x', '--audio-format', 'mp3');
   else if (formatId) args.push('-f', formatId + '+bestaudio[ext=m4a][abr<=128]/' + formatId + '+bestaudio[abr<=128]/' + formatId + '+bestaudio/' + formatId + '/best[height<=720]/best');
-  else args.push('-S', 'res:720,ext:mp4', '-f', 'bestvideo*+bestaudio[abr<=128]/best');
+  else args.push('-S', 'res:720,vcodec:h264,ext:mp4', '-f', 'bestvideo*+bestaudio[abr<=128]/best');
   args.push('--', v.url);
   const r = await runYtDlp(args, DOWNLOAD_TIMEOUT_MS);
   if (!r.ok) {
