@@ -1,3 +1,0 @@
-git add .
-git commit -m "Full project ready for deployment"
-git push origin main --force
