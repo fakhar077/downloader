@@ -300,7 +300,8 @@ const FORMAT_ID_RE = /^[A-Za-z0-9._+\/-]{1,64}$/;
 // yt-dlp returns dozens of near-duplicate formats. Offer a short, sensible
 // list: one entry per height, preferring MP4 with sound, highest first.
 function curateFormats(formats) {
-  const usable = (formats || []).filter(f => f.format_id && f.vcodec && f.vcodec !== 'none');
+  const usable = (formats || []).filter(f => f.format_id && f.vcodec && f.vcodec !== 'none'
+    && !/watermark/i.test(String(f.format_note || '')) && String(f.format_id) !== 'download');
   const byKey = new Map();
   for (const f of usable) {
     const height = f.height || 0;
@@ -363,7 +364,7 @@ async function handleDownload(req, res) {
     '--restrict-filenames', '--no-mtime', '--merge-output-format', 'mp4', '-o', outTemplate];
   if (audioOnly) args.push('-x', '--audio-format', 'mp3');
   else if (formatId) args.push('-f', formatId + '+bestaudio[ext=m4a][abr<=128]/' + formatId + '+bestaudio[abr<=128]/' + formatId + '+bestaudio/' + formatId + '/best[height<=720]/best');
-  else args.push('-f', 'best[height<=720][ext=mp4]/best[height<=720]/best[ext=mp4]/best');
+  else args.push('-S', 'res:720,ext:mp4', '-f', 'bestvideo*+bestaudio[abr<=128]/best');
   args.push('--', v.url);
   const r = await runYtDlp(args, DOWNLOAD_TIMEOUT_MS);
   if (!r.ok) {

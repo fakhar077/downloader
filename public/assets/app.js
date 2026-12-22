@@ -107,7 +107,7 @@ function formatDuration(sec) {
         var o = document.createElement('option');
         o.value = f.format_id;
         o.textContent = [
-          f.height ? f.height + 'p' : 'Video',
+          (f.width && f.height) ? Math.min(f.width, f.height) + 'p' : (f.height ? f.height + 'p' : 'Video'),
           f.fps && f.fps > 30 ? Math.round(f.fps) + 'fps' : null,
           (f.ext || '').toUpperCase(),
           f.hasAudio ? 'with sound' : 'sound added',
